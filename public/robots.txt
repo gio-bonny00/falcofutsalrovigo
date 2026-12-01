@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://falco-futsal-rovigo.vercel.app/sitemap.xml
+Sitemap: https://falcofutsalrovigo.vercel.app/sitemap.xml
