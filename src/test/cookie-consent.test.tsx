@@ -55,7 +55,7 @@ describe("ConsentGate", () => {
     expect(screen.getByTitle("Instagram embed")).toBeInTheDocument();
   });
 
-  it("renders content when a non-necessary purpose is enabled", () => {
+  it("renders content when the experience purpose (3) is enabled", () => {
     render(
       <ConsentGate serviceName="OpenStreetMap" description="Test map">
         <iframe title="OSM embed" src="https://example.com" />
@@ -87,10 +87,45 @@ describe("ConsentGate", () => {
     expect(openPreferences).toHaveBeenCalledTimes(1);
   });
 
-  // Regression: the live iubenda configuration only declares purpose 1 (strictly necessary),
-  // so the preferences panel offers nothing to enable and the embeds could never be unlocked.
-  it("lets the visitor load the embed on click when iubenda only offers the necessary purpose", () => {
-    window._iub = { cs: { consent: { purposes: { "1": true } } } };
+  // Payload captured from the live site when the visitor clicks "Rifiuta" on the banner.
+  it("keeps content blocked when the visitor rejects the experience purpose (3)", () => {
+    render(
+      <ConsentGate serviceName="Instagram" description="Test description">
+        <iframe title="Instagram embed" src="https://example.com" />
+      </ConsentGate>
+    );
+
+    act(() => {
+      window.dispatchEvent(
+        new CustomEvent("iubenda-consent-updated", {
+          detail: { id: 27942929, purposes: { "1": true, "3": false } },
+        })
+      );
+    });
+
+    expect(screen.queryByTitle("Instagram embed")).not.toBeInTheDocument();
+  });
+
+  it("keeps content blocked when only an unrelated purpose (e.g. 4, measurement) is enabled", () => {
+    render(
+      <ConsentGate serviceName="OpenStreetMap" description="Test map">
+        <iframe title="OSM embed" src="https://example.com" />
+      </ConsentGate>
+    );
+
+    act(() => {
+      window.dispatchEvent(
+        new CustomEvent("iubenda-consent-updated", {
+          detail: { purposes: { "1": true, "3": false, "4": true } },
+        })
+      );
+    });
+
+    expect(screen.queryByTitle("OSM embed")).not.toBeInTheDocument();
+  });
+
+  it("shows content for a returning visitor whose stored preference accepts purpose 3", () => {
+    window._iub = { cs: { consent: { purposes: { "1": true, "3": true } } } };
 
     render(
       <ConsentGate serviceName="Instagram" description="Test description">
@@ -98,10 +133,16 @@ describe("ConsentGate", () => {
       </ConsentGate>
     );
 
-    expect(screen.queryByTitle("Instagram embed")).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: /Carica contenuto/i }));
-
     expect(screen.getByTitle("Instagram embed")).toBeInTheDocument();
+  });
+
+  it("does not offer a way to load the embed that bypasses iubenda", () => {
+    render(
+      <ConsentGate serviceName="Instagram" description="Test description">
+        <iframe title="Instagram embed" src="https://example.com" />
+      </ConsentGate>
+    );
+
+    expect(screen.queryByRole("button", { name: /Carica contenuto/i })).not.toBeInTheDocument();
   });
 });

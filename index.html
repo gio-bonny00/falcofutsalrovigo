@@ -6,6 +6,9 @@
       var _iub = _iub || [];
       _iub.csConfiguration = {
         "cookiePolicyId": 27942929,
+        // vercel.app is a public suffix: without this, iubenda writes the consent cookie on
+        // ".vercel.app", the browser rejects it and the banner reappears on every page view.
+        "localConsentDomain": window.location.hostname,
         "lang": "it",
         "gdprAppliesGlobally": true,
         "perPurposeConsent": true,

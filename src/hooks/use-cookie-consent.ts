@@ -21,6 +21,12 @@ declare global {
   }
 }
 
+/**
+ * iubenda purpose that covers the Instagram and OpenStreetMap widgets
+ * ("Esperienza" / experience enhancement in the site's iubenda policy).
+ */
+const EMBEDS_PURPOSE_ID = "3";
+
 function evaluateConsent(preference?: IubendaPreference): boolean {
   const pref = preference ?? window._iub?.cs?.consent;
   if (!pref) {
@@ -30,8 +36,7 @@ function evaluateConsent(preference?: IubendaPreference): boolean {
     return true;
   }
   if (pref.purposes) {
-    // Purpose "1" is strictly necessary; any other enabled purpose allows third-party embeds.
-    return Object.entries(pref.purposes).some(([id, enabled]) => id !== "1" && enabled === true);
+    return pref.purposes[EMBEDS_PURPOSE_ID] === true;
   }
   return false;
 }
