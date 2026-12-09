@@ -2,6 +2,8 @@ import { Instagram, MapPin, Users, Trophy, ChevronDown, Volume2, VolumeX, Calend
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { useCallback, useEffect, useState, useRef } from "react";
+import { ConsentGate } from "@/components/ConsentGate";
+import { useCookieConsent } from "@/hooks/use-cookie-consent";
 
 
 // import heroBg from "@/assets/hero-bg.jpg";
@@ -506,13 +508,19 @@ const InstagramSection = () =>
     <Reveal animation="animate-swoop-in" className="max-w-lg mx-auto text-center">
       <h2 className="text-3xl sm:text-4xl text-gradient-pink mb-6">INSTAGRAM</h2>
       <div className="rounded-xl overflow-hidden border border-border bg-card">
-        <iframe
-        src="https://www.instagram.com/falcofutsalrovigo/embed"
-        className="w-full"
-        style={{ minHeight: "480px", border: "none" }}
-        title="Falco Futsal Rovigo Instagram"
-        loading="lazy"
-        allowTransparency />
+        <ConsentGate
+          serviceName="Instagram"
+          description="Per visualizzare il feed di Instagram è necessario acconsentire ai cookie di terze parti (Meta)."
+          minHeight="480px"
+        >
+          <iframe
+            src="https://www.instagram.com/falcofutsalrovigo/embed"
+            className="w-full"
+            style={{ minHeight: "480px", border: "none" }}
+            title="Falco Futsal Rovigo Instagram"
+            loading="lazy"
+            allowTransparency />
+        </ConsentGate>
       </div>
       <a href="https://www.instagram.com/falcofutsalrovigo/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-5 text-primary text-sm font-medium hover:underline">
         <Instagram className="w-4 h-4" />
@@ -529,15 +537,21 @@ const MapSection = () =>
       <h2 className="text-3xl sm:text-4xl text-gradient-pink mb-3">DOVE GIOCHIAMO</h2>
       <p className="text-muted-foreground text-xs mb-6">Piazzale Sandro Pertini, 1 - 45030 San Martino di Venezze (RO)</p>
       <div className="rounded-xl overflow-hidden border border-border glow-pink">
-        <iframe
-        width="425"
-        height="350"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=11.866342%2C45.128345%2C11.870342%2C45.130345&layer=mapnik&marker=45.129345%2C11.868342"
-        style={{ border: "1px solid black", width: "100%", height: "350px" }}
-        allowFullScreen
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        title="Mappa della palestra in Piazzale Sandro Pertini 1, San Martino di Venezze" />
+        <ConsentGate
+          serviceName="OpenStreetMap"
+          description="Per visualizzare la mappa interattiva è necessario acconsentire ai cookie/contenuti di terze parti."
+          minHeight="350px"
+        >
+          <iframe
+            width="425"
+            height="350"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=11.866342%2C45.128345%2C11.870342%2C45.130345&layer=mapnik&marker=45.129345%2C11.868342"
+            style={{ border: "1px solid black", width: "100%", height: "350px" }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Mappa della palestra in Piazzale Sandro Pertini 1, San Martino di Venezze" />
+        </ConsentGate>
       </div>
       <a target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-5 text-primary text-sm font-medium hover:underline" href="https://maps.app.goo.gl/Lx4vMGD3YUVKjatS8">
         <MapPin className="w-4 h-4" />
@@ -548,17 +562,45 @@ const MapSection = () =>
 
 
 /* ─── Footer ─── */
-const Footer = () =>
-<footer className="py-6 px-4 border-t border-border text-center">
-    <div className="flex items-center justify-center gap-2 mb-2">
-      <img src={falcoCrest} alt="" className="w-7 h-7 object-contain animate-feather-float" />
-      <span className="text-base text-gradient-pink" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>IL FALCO FUTSAL ROVIGO</span>
-    </div>
-    <p className="text-muted-foreground text-[11px]">© {new Date().getFullYear()} Il Falco Futsal Rovigo. Tutti i diritti riservati.</p>
-    <a href="https://www.instagram.com/falcofutsalrovigo/" target="_blank" rel="noopener noreferrer" aria-label="Seguici su Instagram" className="inline-block mt-2 text-primary hover:opacity-80 transition-opacity">
-      <Instagram className="w-5 h-5" />
-    </a>
-  </footer>;
+const Footer = () => {
+  const { openPreferences } = useCookieConsent();
+
+  return (
+    <footer className="py-6 px-4 border-t border-border text-center">
+      <div className="flex items-center justify-center gap-2 mb-2">
+        <img src={falcoCrest} alt="" className="w-7 h-7 object-contain animate-feather-float" />
+        <span className="text-base text-gradient-pink" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>IL FALCO FUTSAL ROVIGO</span>
+      </div>
+      <p className="text-muted-foreground text-[11px]">© {new Date().getFullYear()} Il Falco Futsal Rovigo. Tutti i diritti riservati.</p>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-3 text-[11px] text-muted-foreground">
+        <a
+          href="https://www.iubenda.com/privacy-policy/27942929"
+          className="iubenda-black iubenda-noiframe iubenda-embed hover:text-primary transition-colors underline underline-offset-2"
+          title="Privacy Policy"
+        >
+          Privacy Policy
+        </a>
+        <a
+          href="https://www.iubenda.com/privacy-policy/27942929/cookie-policy"
+          className="iubenda-black iubenda-noiframe iubenda-embed hover:text-primary transition-colors underline underline-offset-2"
+          title="Cookie Policy"
+        >
+          Cookie Policy
+        </a>
+        <button
+          type="button"
+          onClick={openPreferences}
+          className="iubenda-cs-preferences-link hover:text-primary transition-colors underline underline-offset-2 cursor-pointer"
+        >
+          Preferenze Cookie
+        </button>
+      </div>
+      <a href="https://www.instagram.com/falcofutsalrovigo/" target="_blank" rel="noopener noreferrer" aria-label="Seguici su Instagram" className="inline-block mt-3 text-primary hover:opacity-80 transition-opacity">
+        <Instagram className="w-5 h-5" />
+      </a>
+    </footer>
+  );
+};
 
 
 /* ─── Page ─── */

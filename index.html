@@ -1,7 +1,6 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
   <head>
-    <script type="text/javascript" src="https://embeds.iubenda.com/widgets/671557c6-d514-4f9b-b932-f91814280f47.js"></script>
     <script type="text/javascript">
       var _iub = _iub || [];
       _iub.csConfiguration = {
@@ -18,10 +17,18 @@
           "closeButtonDisplay": false,
           "explicitWithdrawal": true,
           "listPurposes": true
+        },
+        "callback": {
+          "onReady": function () {
+            window.dispatchEvent(new CustomEvent("iubenda-consent-updated"));
+          },
+          "onPreferenceExpressedOrNotNeeded": function (preference) {
+            window.dispatchEvent(new CustomEvent("iubenda-consent-updated", { detail: preference }));
+          }
         }
       };
     </script>
-    <script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
+    <script type="text/javascript" src="https://cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
