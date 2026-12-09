@@ -86,4 +86,22 @@ describe("ConsentGate", () => {
     fireEvent.click(screen.getByRole("button", { name: /Gestisci preferenze cookie/i }));
     expect(openPreferences).toHaveBeenCalledTimes(1);
   });
+
+  // Regression: the live iubenda configuration only declares purpose 1 (strictly necessary),
+  // so the preferences panel offers nothing to enable and the embeds could never be unlocked.
+  it("lets the visitor load the embed on click when iubenda only offers the necessary purpose", () => {
+    window._iub = { cs: { consent: { purposes: { "1": true } } } };
+
+    render(
+      <ConsentGate serviceName="Instagram" description="Test description">
+        <iframe title="Instagram embed" src="https://example.com" />
+      </ConsentGate>
+    );
+
+    expect(screen.queryByTitle("Instagram embed")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Carica contenuto/i }));
+
+    expect(screen.getByTitle("Instagram embed")).toBeInTheDocument();
+  });
 });

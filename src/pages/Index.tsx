@@ -510,7 +510,7 @@ const InstagramSection = () =>
       <div className="rounded-xl overflow-hidden border border-border bg-card">
         <ConsentGate
           serviceName="Instagram"
-          description="Per visualizzare il feed di Instagram è necessario acconsentire ai cookie di terze parti (Meta)."
+          description="Cliccando su «Carica contenuto» il feed verrà caricato da Instagram (Meta), che potrà ricevere alcuni dati di navigazione (es. indirizzo IP) e impostare cookie."
           minHeight="480px"
         >
           <iframe
@@ -539,7 +539,7 @@ const MapSection = () =>
       <div className="rounded-xl overflow-hidden border border-border glow-pink">
         <ConsentGate
           serviceName="OpenStreetMap"
-          description="Per visualizzare la mappa interattiva è necessario acconsentire ai cookie/contenuti di terze parti."
+          description="Cliccando su «Carica contenuto» la mappa verrà caricata da OpenStreetMap, che riceverà alcuni dati di navigazione (es. indirizzo IP)."
           minHeight="350px"
         >
           <iframe
