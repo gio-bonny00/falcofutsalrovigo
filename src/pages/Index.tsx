@@ -397,7 +397,7 @@ const MatchTable = ({ title, subtitle, matchList }: MatchTableProps) =>
         <span className="text-center">Risultato</span>
         <span className="text-right">Luogo</span>
       </div>
-      {matchList.map((m: any, i) =>
+      {matchList.map((m, i) =>
         <div
           key={i}
           className={`grid grid-cols-[50px_1fr_40px_60px_64px] sm:grid-cols-[60px_1fr_50px_80px_90px] px-3 py-3 items-center text-xs sm:text-sm border-t border-border/50 ${i % 2 === 0 ? "bg-card" : "bg-background/50"}`}>
