@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
-import { SiteHeader, NAV_LINKS } from "@/components/home/SiteHeader";
+import { SiteHeader } from "@/components/home/SiteHeader";
+import { NAV_LINKS } from "@/config/site";
 
 describe("SiteHeader", () => {
   it("mostra nome, link e Instagram", () => {

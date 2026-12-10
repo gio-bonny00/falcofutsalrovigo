@@ -1,15 +1,8 @@
 import { Instagram, Menu } from "lucide-react";
 import crest from "@/assets/atletico-roverdicre-logo.png";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { INSTAGRAM_URL, NAV_LINKS } from "@/config/site";
 
-export const NAV_LINKS = [
-  { href: "#partite", label: "Partite" },
-  { href: "#squadra", label: "Squadra" },
-  { href: "#sponsor", label: "Sponsor" },
-  { href: "#dove", label: "Dove giochiamo" },
-];
-
-export const INSTAGRAM_URL = "https://www.instagram.com/falcofutsalrovigo/";
 
 export const SiteHeader = () => (
   <header className="border-b border-falco-line">

@@ -120,14 +120,18 @@ export function contextLabel(m: Match): string {
   return m.falco === "home" ? "in casa" : `a ${m.venue}`;
 }
 
+/** Tipo di quadratino per una partita: esito, prossima, da giocare o rinviata. */
+export function matchKind(m: Match, nextId?: string): StripKind {
+  if (m.status === "postponed") return "postponed";
+  if (m.id === nextId) return "next";
+  return outcomeOf(m) ?? "todo";
+}
+
 export function stripItems(matches: Match[], next: Match | null): { id: string; kind: StripKind; label: string }[] {
   const dated = matches.filter((m) => m.status !== "postponed").sort(byDate);
   const postponed = matches.filter((m) => m.status === "postponed").sort(byDate);
   return [...dated, ...postponed].map((m) => {
-    let kind: StripKind;
-    if (m.status === "postponed") kind = "postponed";
-    else if (next && m.id === next.id) kind = "next";
-    else kind = outcomeOf(m) ?? "todo";
+    const kind = matchKind(m, next?.id);
     const label = m.status === "postponed" && m.shortLabel ? m.shortLabel : formatShort(m.date).day;
     return { id: m.id, kind, label };
   });
