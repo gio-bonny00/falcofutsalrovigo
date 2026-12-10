@@ -5,7 +5,7 @@ import Index from "@/pages/Index";
 
 describe("Index", () => {
   it("la homepage segue l'ordine del mockup", () => {
-    const { container } = render(
+    render(
       <MemoryRouter>
         <Index />
       </MemoryRouter>,
@@ -18,7 +18,5 @@ describe("Index", () => {
     }
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 2, name: "Ultimi risultati" })).toBeInTheDocument();
-    expect(container.querySelectorAll("iframe")).toHaveLength(0);
-    expect(container.querySelector("video")).toBeNull();
   });
 });

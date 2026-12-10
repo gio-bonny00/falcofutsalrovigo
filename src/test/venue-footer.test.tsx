@@ -10,7 +10,7 @@ describe("VenueSocialSection", () => {
   });
 
   it("dove giochiamo", () => {
-    const { container } = render(<VenueSocialSection matches={SEASON_2627.matches} />);
+    const { container } = render(<VenueSocialSection matches={SEASON_2627.matches} showMap={false} showFeed={false} />);
     expect(document.getElementById("dove")).not.toBeNull();
     expect(screen.getByText(HOME_VENUE.label)).toBeInTheDocument();
     expect(screen.getByText(HOME_VENUE.address)).toBeInTheDocument();
@@ -29,7 +29,7 @@ describe("VenueSocialSection", () => {
   });
 
   it("embed nascosti ma pronti", () => {
-    const hidden = render(<VenueSocialSection matches={SEASON_2627.matches} />);
+    const hidden = render(<VenueSocialSection matches={SEASON_2627.matches} showMap={false} showFeed={false} />);
     expect(screen.queryByText("Contenuto esterno (Instagram) bloccato")).toBeNull();
     expect(screen.queryByText("Contenuto esterno (OpenStreetMap) bloccato")).toBeNull();
     hidden.unmount();

@@ -6,7 +6,7 @@ import { TeamMediaCarousel } from "@/components/home/hidden/TeamMediaCarousel";
 
 describe("TeamSection", () => {
   it("squadra", () => {
-    render(<TeamSection />);
+    render(<TeamSection showCarousel={false} />);
     expect(document.getElementById("squadra")).not.toBeNull();
     expect(screen.getByRole("heading", { name: "La squadra" })).toBeInTheDocument();
     for (const caption of ["In campo", "In casa", "In trasferta"]) {
@@ -18,8 +18,17 @@ describe("TeamSection", () => {
     expect(screen.getByRole("link", { name: "Altre foto su Instagram →" })).toBeInTheDocument();
   });
 
+  // Rilievo della revisione: su mobile il mockup mette le foto prima della bacheca.
+  it("le foto vengono prima della bacheca nell'ordine di lettura", () => {
+    render(<TeamSection showCarousel={false} />);
+    const photos = screen.getByText("In campo");
+    const trophies = screen.getByText("Bacheca");
+    expect(photos.compareDocumentPosition(trophies) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "La squadra" }).compareDocumentPosition(photos) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("carosello nascosto ma pronto", () => {
-    const hidden = render(<TeamSection />);
+    const hidden = render(<TeamSection showCarousel={false} />);
     expect(hidden.container.querySelector("video")).toBeNull();
     hidden.unmount();
 

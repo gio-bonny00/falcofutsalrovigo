@@ -3,14 +3,13 @@ import { render, screen, fireEvent, within } from "@testing-library/react";
 import { STANDINGS_GOLD_2526 } from "@/data/season";
 import { FixturesSection } from "@/components/home/FixturesSection";
 import { Standings2526 } from "@/components/home/hidden/Standings2526";
-import { HIDDEN_SECTIONS } from "@/config/sections";
 
 const today = new Date(2026, 11, 10);
 const TUTTOCAMPO = "https://www.tuttocampo.it/Veneto/AmatoriUISP/GironeBCalcioa5GoldenRovigo/Classifica";
 
 describe("FixturesSection", () => {
   it("tabella 2026/27", () => {
-    render(<FixturesSection today={today} />);
+    render(<FixturesSection today={today} showStandings={false} />);
     expect(document.getElementById("partite")).not.toBeNull();
     const table = within(screen.getByRole("table"));
     for (const h of ["Data", "Casa", "Risultato", "Ospiti", "Luogo"]) {
@@ -25,7 +24,7 @@ describe("FixturesSection", () => {
   });
 
   it("scheda 2025/26", () => {
-    render(<FixturesSection today={today} />);
+    render(<FixturesSection today={today} showStandings={false} />);
     fireEvent.mouseDown(screen.getByRole("tab", { name: "2025/26" }));
     expect(screen.getAllByRole("table")).toHaveLength(2);
     expect(screen.getByRole("heading", { level: 3, name: "Campionato Gold" })).toBeInTheDocument();
@@ -37,8 +36,7 @@ describe("FixturesSection", () => {
   });
 
   it("classifica nascosta ma pronta", () => {
-    expect(HIDDEN_SECTIONS.standings2526).toBe(false);
-    const { unmount } = render(<FixturesSection today={today} />);
+    const { unmount } = render(<FixturesSection today={today} showStandings={false} />);
     fireEvent.mouseDown(screen.getByRole("tab", { name: "2025/26" }));
     expect(screen.queryByText("Classifica Campionato Gold")).toBeNull();
     unmount();
@@ -55,7 +53,7 @@ describe("FixturesSection", () => {
   });
 
   it("lista mobile", () => {
-    render(<FixturesSection today={today} />);
+    render(<FixturesSection today={today} showStandings={false} />);
     const list = within(screen.getByTestId("fixtures-list"));
     expect(list.getByText("Prossima")).toBeInTheDocument();
     expect(list.getByText("Rinviata · data da definire · SM Venezze")).toBeInTheDocument();

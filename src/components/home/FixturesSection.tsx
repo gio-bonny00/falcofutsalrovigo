@@ -13,7 +13,7 @@ interface FixturesSectionProps {
 }
 
 const trigger =
-  "rounded-md px-3 py-1 text-[13px] font-medium leading-5 text-falco-muted transition-colors duration-150 ease-falco hover:text-falco-text data-[state=active]:bg-falco-tab data-[state=active]:text-falco-text data-[state=active]:shadow-none md:px-4 md:py-2 md:text-sm";
+  "rounded-[6px] px-3 py-1 text-[13px] font-medium leading-5 text-falco-muted transition-colors duration-150 ease-falco hover:text-falco-text data-[state=active]:bg-falco-tab data-[state=active]:text-falco-text data-[state=active]:shadow-none md:px-4 md:py-2 md:text-sm";
 
 export const FixturesSection = ({ today, showStandings = HIDDEN_SECTIONS.standings2526 }: FixturesSectionProps) => {
   const [season, setSeason] = useState("2627");
@@ -22,25 +22,14 @@ export const FixturesSection = ({ today, showStandings = HIDDEN_SECTIONS.standin
   return (
     <section id="partite" aria-labelledby="cal" className="mx-auto max-w-[1440px] px-6 pt-10 md:px-16 md:pt-24">
       <Tabs value={season} onValueChange={setSeason}>
-        <div className="flex flex-wrap items-center justify-between gap-3 md:items-end md:gap-4">
-          <div>
-            <h2 id="cal" className="text-[22px] font-medium leading-7 md:text-[28px] md:leading-9">
-              Calendario
-            </h2>
-            <p className="mt-1 text-[13px] leading-[18px] text-falco-muted md:text-sm md:leading-[22px]">
-              {season === "2627" ? (
-                `In campionato giochiamo con il nome ${SEASON_2627.falcoName}`
-              ) : (
-                <>
-                  5° nel Campionato Gold con 10 punti, Coppa UISP vinta ·{" "}
-                  <a href={TUTTOCAMPO_URL} target="_blank" rel="noopener noreferrer" className="text-falco-soft hover:text-falco-text">
-                    classifica su Tuttocampo
-                  </a>
-                </>
-              )}
-            </p>
-          </div>
-          <TabsList aria-label="Stagione" className="h-auto rounded-[10px] bg-falco-card p-1 shadow-hairline">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 md:gap-x-4">
+          <h2 id="cal" className="text-[22px] font-medium leading-7 md:text-[28px] md:leading-9">
+            Calendario
+          </h2>
+          <TabsList
+            aria-label="Stagione"
+            className="h-auto rounded-[10px] bg-falco-card p-1 shadow-hairline md:row-span-2 md:self-end"
+          >
             <TabsTrigger value="2627" className={trigger}>
               2026/27
             </TabsTrigger>
@@ -48,6 +37,23 @@ export const FixturesSection = ({ today, showStandings = HIDDEN_SECTIONS.standin
               2025/26
             </TabsTrigger>
           </TabsList>
+          <p className="col-span-2 mt-1 text-[13px] leading-[18px] text-falco-muted md:col-span-1 md:text-sm md:leading-[22px]">
+            {season === "2627" ? (
+              `In campionato giochiamo con il nome ${SEASON_2627.falcoName}`
+            ) : (
+              <>
+                5° nel Campionato Gold con 10 punti, Coppa UISP vinta ·{" "}
+                <a
+                  href={TUTTOCAMPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-falco-soft hover:text-falco-text"
+                >
+                  classifica su Tuttocampo
+                </a>
+              </>
+            )}
+          </p>
         </div>
 
         <TabsContent value="2627" className="mt-0">
