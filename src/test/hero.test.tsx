@@ -10,7 +10,7 @@ describe("HeroSection", () => {
     render(<HeroSection competition={SEASON_2627} today={at(2026, 12, 10)} />);
     expect(screen.getByText("Lunedì 14 dicembre")).toBeInTheDocument();
     expect(screen.getByText("· tra 4 giorni")).toBeInTheDocument();
-    expect(screen.getByText("21:00")).toBeInTheDocument();
+    expect(screen.getByText("21:30")).toBeInTheDocument();
     expect(screen.getByText("Atletico Roverdicrè")).toBeInTheDocument();
     expect(screen.getByText("Atl. Contarina")).toBeInTheDocument();
     expect(screen.getByText("In casa")).toBeInTheDocument();
@@ -19,6 +19,11 @@ describe("HeroSection", () => {
     expect(screen.getByText("Palestra di San Martino di Venezze, Piazzale Sandro Pertini 1")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Come arrivare" })).toHaveAttribute("href", HOME_VENUE.mapsUrl);
     expect(screen.getByRole("link", { name: "Tutte le partite" })).toHaveAttribute("href", "#partite");
+  });
+
+  it("il sottotitolo dice l'orario delle partite in casa", () => {
+    render(<HeroSection competition={SEASON_2627} today={at(2026, 12, 10)} />);
+    expect(screen.getByText(/In casa giochiamo il lunedì alle 21:30 a San Martino di Venezze/)).toBeInTheDocument();
   });
 
   it("il giorno della partita dice oggi", () => {

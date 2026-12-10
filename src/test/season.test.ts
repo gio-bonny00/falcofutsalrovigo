@@ -1,6 +1,6 @@
 process.env.TZ = "America/Los_Angeles"; // fuso negativo: new Date("2026-12-14") qui sarebbe il 13
 import { describe, it, expect } from "vitest";
-import { SEASON_2627, GOLD_2526, STANDINGS_GOLD_2526 } from "@/data/season";
+import { SEASON_2627, GOLD_2526, STANDINGS_GOLD_2526, HOME_KICKOFF } from "@/data/season";
 import * as s from "@/lib/season";
 
 const m = (id: string) => SEASON_2627.matches.find((x) => x.id === id)!;
@@ -61,6 +61,13 @@ describe("season", () => {
     expect(s.initials("Atl. Contarina")).toBe("AC");
     expect(s.falcoScore(m("2627-04"))).toEqual({ for: 4, against: 3 });
     expect(s.opponentOf(m("2627-04"))).toBe("Meolo C5");
+  });
+
+  it("in casa si gioca sempre alle 21:30", () => {
+    expect(HOME_KICKOFF).toBe("21:30");
+    const home = SEASON_2627.matches.filter((x) => x.falco === "home");
+    expect(home.length).toBeGreaterThan(0);
+    for (const x of home) expect(x.kickoff, x.id).toBe("21:30");
   });
 
   it("conserva la classifica Gold 2025/26", () => {

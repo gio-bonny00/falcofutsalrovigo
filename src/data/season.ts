@@ -41,6 +41,9 @@ export interface StandingRow {
   isFalco: boolean;
 }
 
+/** Le partite in casa iniziano sempre a quest'ora. */
+export const HOME_KICKOFF = "21:30";
+
 export const HOME_VENUE = {
   name: "SM Venezze",
   label: "Palestra di San Martino di Venezze",
@@ -54,17 +57,17 @@ export const SEASON_2627: Competition = {
   title: "Campionato UISP 2026/27",
   falcoName: AR,
   matches: [
-    { id: "2627-01", date: "2026-11-02", kickoff: "21:00", home: AR, away: "Nuovo Loreo 23", falco: "home", venue: "SM Venezze", status: "postponed", note: "data da definire", shortLabel: "Loreo" },
+    { id: "2627-01", date: "2026-11-02", kickoff: HOME_KICKOFF, home: AR, away: "Nuovo Loreo 23", falco: "home", venue: "SM Venezze", status: "postponed", note: "data da definire", shortLabel: "Loreo" },
     { id: "2627-02", date: "2026-11-09", kickoff: "21:30", home: "GS Ariano Café Bistrot", away: AR, falco: "away", venue: "Ariano", status: "played", score: { home: 7, away: 5 } },
-    { id: "2627-03", date: "2026-11-16", kickoff: "21:00", home: AR, away: "Arquà Polesine", falco: "home", venue: "SM Venezze", status: "played", score: { home: 6, away: 3 } },
+    { id: "2627-03", date: "2026-11-16", kickoff: HOME_KICKOFF, home: AR, away: "Arquà Polesine", falco: "home", venue: "SM Venezze", status: "played", score: { home: 6, away: 3 } },
     { id: "2627-04", date: "2026-11-23", kickoff: "21:50", home: "Meolo C5", away: AR, falco: "away", venue: "Lusia", status: "played", score: { home: 3, away: 4 } },
-    { id: "2627-05", date: "2026-11-30", kickoff: "21:00", home: AR, away: "Rovigo Calcio 5", falco: "home", venue: "SM Venezze", status: "played", score: { home: 4, away: 7 } },
+    { id: "2627-05", date: "2026-11-30", kickoff: HOME_KICKOFF, home: AR, away: "Rovigo Calcio 5", falco: "home", venue: "SM Venezze", status: "played", score: { home: 4, away: 7 } },
     { id: "2627-06", date: "2026-12-04", kickoff: null, home: "Havana Rosolina Mare", away: AR, falco: "away", venue: "Rosolina", status: "played", score: { home: 7, away: 8 }, note: "recupero 1ª giornata" },
-    { id: "2627-07", date: "2026-12-07", kickoff: "21:00", home: AR, away: "Bedendo Prefabbricati", falco: "home", venue: "SM Venezze", status: "played", score: { home: 11, away: 2 } },
-    { id: "2627-08", date: "2026-12-14", kickoff: "21:00", home: AR, away: "Atl. Contarina", falco: "home", venue: "SM Venezze", status: "scheduled" },
+    { id: "2627-07", date: "2026-12-07", kickoff: HOME_KICKOFF, home: AR, away: "Bedendo Prefabbricati", falco: "home", venue: "SM Venezze", status: "played", score: { home: 11, away: 2 } },
+    { id: "2627-08", date: "2026-12-14", kickoff: HOME_KICKOFF, home: AR, away: "Atl. Contarina", falco: "home", venue: "SM Venezze", status: "scheduled" },
     { id: "2627-09", date: "2027-01-13", kickoff: "21:00", home: "Casa per Casa Gruppo", away: AR, falco: "away", venue: "Lusia", status: "scheduled" },
-    { id: "2627-10", date: "2027-01-18", kickoff: "21:00", home: AR, away: "Union CGS Corbola", falco: "home", venue: "SM Venezze", status: "scheduled" },
-    { id: "2627-11", date: "2027-01-25", kickoff: "21:00", home: AR, away: "PSM C5", falco: "home", venue: "SM Venezze", status: "scheduled" },
+    { id: "2627-10", date: "2027-01-18", kickoff: HOME_KICKOFF, home: AR, away: "Union CGS Corbola", falco: "home", venue: "SM Venezze", status: "scheduled" },
+    { id: "2627-11", date: "2027-01-25", kickoff: HOME_KICKOFF, home: AR, away: "PSM C5", falco: "home", venue: "SM Venezze", status: "scheduled" },
     { id: "2627-12", date: "2027-02-08", kickoff: "21:00", home: "BC Serramenti", away: AR, falco: "away", venue: "Lusia", status: "scheduled" },
   ],
 };

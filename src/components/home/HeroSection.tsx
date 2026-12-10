@@ -1,6 +1,6 @@
 import { Trophy } from "lucide-react";
 import coppaUisp from "@/assets/coppa-uisp-2026.jpeg";
-import type { Competition } from "@/data/season";
+import { HOME_KICKOFF, type Competition } from "@/data/season";
 import { nextMatch } from "@/lib/season";
 import { NextMatchCard } from "./NextMatchCard";
 
@@ -36,8 +36,7 @@ export const HeroSection = ({ competition, today }: HeroSectionProps) => (
           Il Falco
         </h1>
         <p className="mt-2 max-w-[34rem] text-[15px] leading-[22px] text-falco-soft md:mt-4 md:text-lg md:leading-7">
-          Calcio a 5 amatoriale a Rovigo, nel circuito UISP. In casa giochiamo il lunedì alle 21:00 a San Martino di
-          Venezze.
+          {`Calcio a 5 amatoriale a Rovigo, nel circuito UISP. In casa giochiamo il lunedì alle ${HOME_KICKOFF} a San Martino di Venezze.`}
         </p>
       </div>
       <NextMatchCard match={nextMatch(competition.matches, today)} today={today} competitionTitle={competition.title} />
