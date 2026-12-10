@@ -56,7 +56,7 @@ export const TeamSection = ({ showCarousel = HIDDEN_SECTIONS.teamCarousel }: { s
       </a>
     </div>
 
-    <div className="order-first min-w-0 md:order-none md:flex-[8_1_640px]">
+    <div className="min-w-0 md:flex-[8_1_640px]">
       {showCarousel ? (
         <TeamMediaCarousel />
       ) : (

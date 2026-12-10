@@ -24,7 +24,9 @@ export const HeroSection = ({ competition, today }: HeroSectionProps) => (
       />
       <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 rounded-lg bg-[rgba(19,18,18,.86)] px-3 py-2 text-xs leading-4 md:bottom-5 md:left-5 md:right-auto md:text-[13px] md:leading-[18px]">
         <Trophy aria-hidden="true" className="hidden h-4 w-4 shrink-0 text-falco-pink md:block" strokeWidth={1.5} />
-        Campioni Coppa UISP Rovigo 2025/26 · finale vinta 7–4
+        <span>
+          Campioni Coppa UISP Rovigo 2025/26 · finale vinta <span className="whitespace-nowrap">7–4</span>
+        </span>
       </div>
     </div>
 

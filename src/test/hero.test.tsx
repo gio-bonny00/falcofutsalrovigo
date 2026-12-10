@@ -37,6 +37,7 @@ describe("HeroSection", () => {
     render(<HeroSection competition={SEASON_2627} today={at(2026, 12, 10)} />);
     expect(screen.getByRole("heading", { level: 1, name: "Il Falco" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Coppa UISP/ })).toBeInTheDocument();
-    expect(screen.getByText("Campioni Coppa UISP Rovigo 2025/26 · finale vinta 7–4")).toBeInTheDocument();
+    const chip = screen.getByText(/^Campioni Coppa UISP Rovigo 2025\/26/);
+    expect(chip.textContent).toBe("Campioni Coppa UISP Rovigo 2025/26 · finale vinta 7–4");
   });
 });
