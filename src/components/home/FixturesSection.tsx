@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HIDDEN_SECTIONS } from "@/config/sections";
-import { COPPA_2526, GOLD_2526, SEASON_2627, STANDINGS_GOLD_2526 } from "@/data/season";
-import { nextMatch } from "@/lib/season";
+import { COPPA_2526, GOLD_2526, SEASON_2627, STANDINGS_2627, STANDINGS_GOLD_2526 } from "@/data/season";
+import { formatDayMonth, nextMatch } from "@/lib/season";
 import { FixturesList } from "./FixturesList";
 import { FixturesTable } from "./FixturesTable";
 import { Standings2526, TUTTOCAMPO_URL } from "./hidden/Standings2526";
+import { StandingsTable } from "./StandingsTable";
 
 interface FixturesSectionProps {
   today: Date;
@@ -57,10 +58,23 @@ export const FixturesSection = ({ today, showStandings = HIDDEN_SECTIONS.standin
         </div>
 
         <TabsContent value="2627" className="mt-0">
-          <div className="mt-5 hidden md:block">
-            <FixturesTable competition={SEASON_2627} nextId={next?.id} />
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-8">
+            <div className="min-w-0">
+              <div className="mt-5 hidden md:block">
+                <FixturesTable competition={SEASON_2627} nextId={next?.id} />
+              </div>
+              <FixturesList competition={SEASON_2627} nextId={next?.id} />
+            </div>
+            <div className="min-w-0 md:mt-5">
+              <StandingsTable
+                title="Classifica"
+                note={`${STANDINGS_2627.phase} · aggiornata al ${formatDayMonth(STANDINGS_2627.updated)}`}
+                rows={STANDINGS_2627.rows}
+                sourceUrl={STANDINGS_2627.sourceUrl}
+                headingLevel="h3"
+              />
+            </div>
           </div>
-          <FixturesList competition={SEASON_2627} nextId={next?.id} />
         </TabsContent>
 
         <TabsContent value="2526" className="mt-0">

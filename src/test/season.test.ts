@@ -1,6 +1,6 @@
 process.env.TZ = "America/Los_Angeles"; // fuso negativo: new Date("2026-12-14") qui sarebbe il 13
 import { describe, it, expect } from "vitest";
-import { SEASON_2627, GOLD_2526, STANDINGS_GOLD_2526, HOME_KICKOFF } from "@/data/season";
+import { SEASON_2627, GOLD_2526, STANDINGS_GOLD_2526, HOME_KICKOFF, STANDINGS_2627 } from "@/data/season";
 import * as s from "@/lib/season";
 
 const m = (id: string) => SEASON_2627.matches.find((x) => x.id === id)!;
@@ -68,6 +68,19 @@ describe("season", () => {
     const home = SEASON_2627.matches.filter((x) => x.falco === "home");
     expect(home.length).toBeGreaterThan(0);
     for (const x of home) expect(x.kickoff, x.id).toBe("21:30");
+  });
+
+  it("classifica 2026/27 da Tuttocampo, coerente con le nostre partite", () => {
+    expect(STANDINGS_2627.updated).toBe("2026-12-10");
+    expect(STANDINGS_2627.rows).toHaveLength(13);
+    expect(STANDINGS_2627.rows[0]).toMatchObject({ pos: 1, team: "Rovigo C5", pts: 15, g: 6, gf: 37, gs: 21, promotion: true });
+    const falco = STANDINGS_2627.rows.find((r) => r.isFalco)!;
+    expect(falco).toMatchObject({ pos: 4, team: "Atletico Roverdicrè", pts: 12, g: 6, v: 4, n: 0, p: 2, gf: 38, gs: 29 });
+    const sum = s.summarize(SEASON_2627.matches);
+    expect({ g: falco.g, v: falco.v, n: falco.n, p: falco.p, gf: falco.gf, gs: falco.gs }).toEqual({
+      g: sum.played, v: sum.won, n: sum.drawn, p: sum.lost, gf: sum.goalsFor, gs: sum.goalsAgainst,
+    });
+    for (const r of STANDINGS_2627.rows) expect(r.pts, r.team).toBe(r.v * 3 + r.n);
   });
 
   it("conserva la classifica Gold 2025/26", () => {

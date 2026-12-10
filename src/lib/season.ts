@@ -108,6 +108,11 @@ export function formatLong(iso: string): string {
   return capitalize(format(parseLocalDate(iso), "EEEE d MMMM", { locale: it }));
 }
 
+/** "2026-12-10" → "10 dicembre" */
+export function formatDayMonth(iso: string): string {
+  return format(parseLocalDate(iso), "d MMMM", { locale: it });
+}
+
 export function formatCard(iso: string, month: "long" | "short"): string {
   const d = parseLocalDate(iso);
   const weekday = capitalize(format(d, "EEE", { locale: it }));

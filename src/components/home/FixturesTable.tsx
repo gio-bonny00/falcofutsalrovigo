@@ -38,7 +38,7 @@ export const FixturesTable = ({ competition, nextId }: FixturesTableProps) => {
   const matches = [...competition.matches].sort((a, b) => a.date.localeCompare(b.date));
   return (
     <div className="overflow-x-auto rounded-2xl bg-falco-card shadow-hairline">
-      <table className="w-full min-w-[720px] border-separate border-spacing-0 text-sm tabular-nums [&_tbody_tr:last-child_td]:border-b-0">
+      <table aria-label={competition.title} className="w-full min-w-[720px] border-separate border-spacing-0 text-sm tabular-nums [&_tbody_tr:last-child_td]:border-b-0">
         <thead>
           <tr className="bg-falco-deep text-[13px] text-falco-muted">
             <th scope="col" className={cn(cell, "text-left font-medium")} style={{ width: "16%" }}>Data</th>

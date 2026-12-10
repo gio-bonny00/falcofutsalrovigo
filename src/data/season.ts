@@ -39,6 +39,16 @@ export interface StandingRow {
   gf: number;
   gs: number;
   isFalco: boolean;
+  /** Zona promozione, come la segna Tuttocampo. */
+  promotion?: boolean;
+}
+
+export interface Standings {
+  /** Data dell'ultimo aggiornamento, "YYYY-MM-DD". */
+  updated: string;
+  phase: string;
+  sourceUrl: string;
+  rows: StandingRow[];
 }
 
 /** Le partite in casa iniziano sempre a quest'ora. */
@@ -110,3 +120,28 @@ export const STANDINGS_GOLD_2526: StandingRow[] = [
   { pos: 7, team: "Atl. Contarina", pts: 3, g: 7, v: 1, n: 0, p: 6, gf: 34, gs: 46, isFalco: false },
   { pos: 8, team: "Union River C5", pts: 0, g: 7, v: 0, n: 0, p: 7, gf: 15, gs: 40, isFalco: false },
 ];
+
+/**
+ * Classifica 2026/27 copiata da Tuttocampo (Amatori UISP - Calcio a 5 Rovigo).
+ * Per aggiornarla: cambia `updated` e i numeri delle righe.
+ */
+export const STANDINGS_2627: Standings = {
+  updated: "2026-12-10",
+  phase: "Girone di qualificazione",
+  sourceUrl: "https://www.tuttocampo.it/Veneto/AmatoriUISP/GironeUnicoCalcioa5Rovigo",
+  rows: [
+    { pos: 1, team: "Rovigo C5", pts: 15, g: 6, v: 5, n: 0, p: 1, gf: 37, gs: 21, isFalco: false, promotion: true },
+    { pos: 2, team: "G.S. Ariano", pts: 12, g: 5, v: 4, n: 0, p: 1, gf: 37, gs: 18, isFalco: false },
+    { pos: 3, team: "Union CGS Corbola", pts: 12, g: 6, v: 4, n: 0, p: 2, gf: 35, gs: 16, isFalco: false },
+    { pos: 4, team: "Atletico Roverdicrè", pts: 12, g: 6, v: 4, n: 0, p: 2, gf: 38, gs: 29, isFalco: true },
+    { pos: 5, team: "Atletico Contarina", pts: 10, g: 6, v: 3, n: 1, p: 2, gf: 23, gs: 25, isFalco: false },
+    { pos: 6, team: "PSM C5", pts: 10, g: 6, v: 3, n: 1, p: 2, gf: 28, gs: 23, isFalco: false },
+    { pos: 7, team: "Meolo C5", pts: 9, g: 5, v: 3, n: 0, p: 2, gf: 26, gs: 15, isFalco: false },
+    { pos: 8, team: "Casa per Casa Gruppo", pts: 9, g: 6, v: 3, n: 0, p: 3, gf: 19, gs: 26, isFalco: false },
+    { pos: 9, team: "Havana Rosolina", pts: 8, g: 6, v: 2, n: 2, p: 2, gf: 33, gs: 34, isFalco: false },
+    { pos: 10, team: "Loreo C5", pts: 6, g: 5, v: 2, n: 0, p: 3, gf: 9, gs: 21, isFalco: false },
+    { pos: 11, team: "BC Serramenti", pts: 6, g: 7, v: 2, n: 0, p: 5, gf: 21, gs: 36, isFalco: false },
+    { pos: 12, team: "Arquà Polesine", pts: 3, g: 6, v: 1, n: 0, p: 5, gf: 22, gs: 37, isFalco: false },
+    { pos: 13, team: "Bedendo Prefabbricati", pts: 0, g: 6, v: 0, n: 0, p: 6, gf: 21, gs: 48, isFalco: false },
+  ],
+};

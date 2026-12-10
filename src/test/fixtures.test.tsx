@@ -11,7 +11,7 @@ describe("FixturesSection", () => {
   it("tabella 2026/27", () => {
     render(<FixturesSection today={today} showStandings={false} />);
     expect(document.getElementById("partite")).not.toBeNull();
-    const table = within(screen.getByRole("table"));
+    const table = within(screen.getByRole("table", { name: "Campionato UISP 2026/27" }));
     for (const h of ["Data", "Casa", "Risultato", "Ospiti", "Luogo"]) {
       expect(table.getByRole("columnheader", { name: h })).toBeInTheDocument();
     }
@@ -21,6 +21,21 @@ describe("FixturesSection", () => {
     expect(table.getByText("recupero 1ª giornata")).toBeInTheDocument();
     expect(table.getByText("prossima")).toBeInTheDocument();
     expect(table.getByText("Atl. Contarina").closest("tr")).toHaveAttribute("data-next", "true");
+  });
+
+  it("classifica 2026/27 accanto al calendario", () => {
+    render(<FixturesSection today={today} showStandings={false} />);
+    const box = screen.getByRole("region", { name: "Classifica" });
+    expect(within(box).getByText("Girone di qualificazione · aggiornata al 10 dicembre")).toBeInTheDocument();
+    expect(box.querySelectorAll("tbody tr")).toHaveLength(13);
+    const falco = within(box).getByText("Atletico Roverdicrè").closest("tr")!;
+    expect(falco).toHaveAttribute("data-falco", "true");
+    expect(within(falco).getByText("12")).toBeInTheDocument();
+    expect(within(box).getByRole("link", { name: "Classifica completa su Tuttocampo →" })).toHaveAttribute(
+      "href",
+      "https://www.tuttocampo.it/Veneto/AmatoriUISP/GironeUnicoCalcioa5Rovigo",
+    );
+    expect(within(box).getByText("Promozione")).toBeInTheDocument();
   });
 
   it("scheda 2025/26", () => {
