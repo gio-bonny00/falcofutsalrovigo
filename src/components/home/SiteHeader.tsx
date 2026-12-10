@@ -1,0 +1,83 @@
+import { Instagram, Menu } from "lucide-react";
+import crest from "@/assets/atletico-roverdicre-logo.png";
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+
+export const NAV_LINKS = [
+  { href: "#partite", label: "Partite" },
+  { href: "#squadra", label: "Squadra" },
+  { href: "#sponsor", label: "Sponsor" },
+  { href: "#dove", label: "Dove giochiamo" },
+];
+
+export const INSTAGRAM_URL = "https://www.instagram.com/falcofutsalrovigo/";
+
+export const SiteHeader = () => (
+  <header className="border-b border-falco-line">
+    <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-8 pl-6 pr-4 md:h-16 md:px-16">
+      <a href="#top" className="flex items-center gap-3">
+        <img
+          src={crest}
+          alt="Stemma Atletico Roverdicrè, il falco"
+          width={30}
+          height={36}
+          className="h-[31px] w-[26px] object-contain md:h-9 md:w-[30px]"
+        />
+        <span className="text-base font-semibold leading-5 md:text-[17px]">
+          Il Falco <span className="font-normal text-falco-muted">Futsal Rovigo</span>
+        </span>
+      </a>
+
+      <nav aria-label="Principale" className="ml-auto hidden gap-1 md:flex">
+        {NAV_LINKS.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            className="rounded-lg px-3 py-2 text-sm text-falco-soft transition-colors duration-150 ease-falco hover:text-falco-text"
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
+
+      <a
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hidden h-9 items-center gap-2 rounded-lg bg-falco-raised px-4 text-sm font-medium shadow-hairline-btn transition-colors duration-150 ease-falco hover:bg-[#2c2a28] md:flex"
+      >
+        <Instagram aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+        Instagram
+      </a>
+
+      <Sheet>
+        <SheetTrigger
+          aria-label="Apri il menu"
+          className="ml-auto flex h-11 w-11 items-center justify-center rounded-[10px] text-falco-soft md:hidden"
+        >
+          <Menu aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+        </SheetTrigger>
+        <SheetContent side="right" className="border-falco-line bg-falco-page text-falco-text">
+          <SheetTitle className="text-base font-semibold text-falco-text">Il Falco</SheetTitle>
+          <nav aria-label="Menu" className="mt-6 flex flex-col gap-1">
+            {NAV_LINKS.map((l) => (
+              <SheetClose asChild key={l.href}>
+                <a href={l.href} className="rounded-lg px-3 py-3 text-[15px] text-falco-soft hover:text-falco-text">
+                  {l.label}
+                </a>
+              </SheetClose>
+            ))}
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 flex h-11 items-center justify-center gap-2 rounded-[10px] bg-falco-raised text-[15px] font-medium shadow-hairline-btn"
+            >
+              <Instagram aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+              Instagram
+            </a>
+          </nav>
+        </SheetContent>
+      </Sheet>
+    </div>
+  </header>
+);
