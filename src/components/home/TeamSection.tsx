@@ -1,24 +1,15 @@
 import { Trophy } from "lucide-react";
-import team1 from "@/assets/team-1.jpg";
-import team2 from "@/assets/team-2.jpg";
-import team3 from "@/assets/team-3.jpg";
-import { HIDDEN_SECTIONS } from "@/config/sections";
 import { INSTAGRAM_URL } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { TeamMediaCarousel } from "./hidden/TeamMediaCarousel";
+import { TeamPhotoCarousel } from "./TeamPhotoCarousel";
+import { TeamVideo } from "./TeamVideo";
 
 const TROPHIES = [
   { name: "Coppa UISP Rovigo", season: "2025/26", latest: true },
   { name: "Coppa Silver", season: "2023/24", latest: false },
 ];
 
-const PHOTOS = [
-  { src: team1, alt: "La squadra in posa in palestra, maglie rosa e una nera", caption: "In campo" },
-  { src: team3, alt: "Foto di squadra in casa davanti al canestro", caption: "In casa" },
-  { src: team2, alt: "Foto di squadra in trasferta su un campo verde", caption: "In trasferta" },
-];
-
-export const TeamSection = ({ showCarousel = HIDDEN_SECTIONS.teamCarousel }: { showCarousel?: boolean }) => (
+export const TeamSection = () => (
   <section
     id="squadra"
     aria-labelledby="sq"
@@ -35,26 +26,11 @@ export const TeamSection = ({ showCarousel = HIDDEN_SECTIONS.teamCarousel }: { s
     </div>
 
     <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-      {showCarousel ? (
-        <TeamMediaCarousel />
-      ) : (
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4">
-          {PHOTOS.map((p, i) => (
-            <figure key={p.caption} className={cn("m-0", i === 0 && "col-span-2 md:col-span-1")}>
-              <img
-                src={p.src}
-                alt={p.alt}
-                loading="lazy"
-                className={cn(
-                  "block w-full rounded-xl object-cover md:aspect-[3/4] md:h-auto md:rounded-[14px] md:object-center",
-                  i === 0 ? "h-64 object-[50%_62%]" : "aspect-[3/4]",
-                )}
-              />
-              <figcaption className="mt-2 text-[13px] text-falco-muted">{p.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
+      {/* Carosello e video affiancati: con 4fr/3fr le proporzioni 3:4 e 9:16 hanno la stessa altezza */}
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,4fr)_minmax(0,3fr)] md:gap-4">
+        <TeamPhotoCarousel />
+        <TeamVideo />
+      </div>
     </div>
 
     <div className="flex min-w-0 flex-col lg:col-start-1 lg:row-start-2">

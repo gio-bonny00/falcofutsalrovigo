@@ -9,13 +9,13 @@ Sito web ufficiale de **Il Falco Futsal Rovigo**, squadra amatoriale di calcio a
 
 - Prossima partita, ultimi risultati e striscia della stagione in apertura
 - Calendario della stagione in corso e archivio 2025/26 (**Campionato Gold** e **Coppa UISP**)
-- Foto della squadra, bacheca trofei e sponsor
+- Carosello di foto e video della squadra, bacheca trofei e sponsor
 - Indirizzo della palestra di gioco (San Martino di Venezze, RO) e link a Instagram
 
 ## Dove aggiornare i contenuti
 
 - **Partite e risultati:** `src/data/season.ts` (per un risultato: `status: "played"` e `score` casa–ospiti)
-- **Contenuti nascosti** (carosello con video, feed Instagram, mappa, classifica 2025/26): interruttori in `src/config/sections.ts`
+- **Contenuti nascosti** (feed Instagram, mappa, classifica 2025/26): interruttori in `src/config/sections.ts`
 
 ## Stack tecnologico
 

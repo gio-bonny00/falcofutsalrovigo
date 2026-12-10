@@ -51,6 +51,11 @@
     @apply border-border;
   }
 
+  /* L'header resta fisso sotto i 1024 px: i link interni lasciano il suo spazio sopra la sezione */
+  html {
+    @apply scroll-pt-14 md:scroll-pt-16 lg:scroll-pt-0;
+  }
+
   body {
     @apply font-sans bg-falco-page text-falco-text antialiased;
   }
