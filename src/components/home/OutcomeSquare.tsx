@@ -29,8 +29,8 @@ interface OutcomeSquareProps {
 /** La firma del sito: un quadratino per partita. */
 export const OutcomeSquare = ({ kind, variant = "dot", label, className }: OutcomeSquareProps) => (
   <span
-    role="img"
-    aria-label={label ?? LABELS[kind]}
+    // label="" = decorativo (c'è già un testo accanto): nascosto ai lettori di schermo
+    {...(label === "" ? { "aria-hidden": true } : { role: "img", "aria-label": label ?? LABELS[kind] })}
     className={cn(
       "box-border block shrink-0",
       variant === "dot" ? "h-3 w-3 rounded-[3px]" : "h-5 w-full rounded",
