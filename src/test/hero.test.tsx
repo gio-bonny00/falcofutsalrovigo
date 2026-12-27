@@ -12,7 +12,7 @@ describe("HeroSection", () => {
     expect(screen.getByText("· tra 4 giorni")).toBeInTheDocument();
     expect(screen.getByText("21:30")).toBeInTheDocument();
     expect(screen.getByText("Atletico Roverdicrè")).toBeInTheDocument();
-    expect(screen.getByText("Atl. Contarina")).toBeInTheDocument();
+    expect(screen.getByText("Atletico Contarina")).toBeInTheDocument();
     expect(screen.getByText("In casa")).toBeInTheDocument();
     expect(screen.getByText("Ospite")).toBeInTheDocument();
     expect(screen.getByText("Campionato UISP 2026/27")).toBeInTheDocument();

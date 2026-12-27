@@ -1,0 +1,61 @@
+name: Aggiorna classifica e risultati da Tuttocampo
+
+on:
+  schedule:
+    # 00:00 sabato Europe/Rome corrisponde a 23:00 venerdì UTC (CET) o 22:00 venerdì UTC (CEST)
+    - cron: "0 22,23 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verifica mezzanotte ora italiana
+        id: tz
+        run: |
+          HOUR=$(TZ="Europe/Rome" date +%H)
+          echo "Ora attuale in Europe/Rome: $HOUR"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$HOUR" != "00" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.tz.outputs.skip != 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: steps.tz.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Installa dipendenze
+        if: steps.tz.outputs.skip != 'true'
+        run: npm ci
+
+      - name: Installa Chromium per Playwright
+        if: steps.tz.outputs.skip != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Esegui sync Tuttocampo
+        if: steps.tz.outputs.skip != 'true'
+        run: node scripts/tuttocampo-sync.mjs
+
+      - name: Commit e push se ci sono aggiornamenti
+        if: steps.tz.outputs.skip != 'true'
+        run: |
+          if git diff --quiet src/data/season-2627.json; then
+            echo "Nessun aggiornamento da Tuttocampo."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/season-2627.json
+          git commit -m "chore(data): aggiorna classifica e risultati da Tuttocampo"
+          git push

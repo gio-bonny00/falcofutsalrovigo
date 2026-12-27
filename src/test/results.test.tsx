@@ -15,14 +15,14 @@ describe("LatestResults", () => {
     expect(within(cards[0]).getByText("Lun 7 dicembre · in casa")).toBeInTheDocument();
     expect(within(cards[0]).getByText("Vinta")).toBeInTheDocument();
     expect(within(cards[1]).getByText("Ven 4 dic · recupero in trasferta")).toBeInTheDocument();
-    expect(within(cards[1]).getByText("Havana Rosolina Mare")).toBeInTheDocument();
+    expect(within(cards[1]).getByText("Havana Rosolina")).toBeInTheDocument();
   });
 
   it("vista mobile a righe", () => {
     render(<LatestResults matches={SEASON_2627.matches} falcoName={FALCO} />);
     const list = screen.getByTestId("results-list");
     expect(within(list).getByText("Punteggio dell'Atletico Roverdicrè sempre a sinistra")).toBeInTheDocument();
-    const row = within(list).getByText("Rovigo Calcio 5").closest("[data-testid='result-row']") as HTMLElement;
+    const row = within(list).getByText("Rovigo C5").closest("[data-testid='result-row']") as HTMLElement;
     expect(row.textContent).toContain("4 – 7");
   });
 

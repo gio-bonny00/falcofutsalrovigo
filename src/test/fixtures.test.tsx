@@ -20,7 +20,7 @@ describe("FixturesSection", () => {
     expect(table.getByText("data da definire")).toBeInTheDocument();
     expect(table.getByText("recupero 1ª giornata")).toBeInTheDocument();
     expect(table.getByText("prossima")).toBeInTheDocument();
-    expect(table.getByText("Atl. Contarina").closest("tr")).toHaveAttribute("data-next", "true");
+    expect(table.getByText("Atletico Contarina").closest("tr")).toHaveAttribute("data-next", "true");
   });
 
   it("classifica 2026/27 accanto al calendario", () => {

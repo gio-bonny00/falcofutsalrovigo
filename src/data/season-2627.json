@@ -1,0 +1,323 @@
+{
+  "competition": {
+    "title": "Campionato UISP 2026/27",
+    "falcoName": "Atletico Roverdicrè",
+    "matches": [
+      {
+        "id": "2627-01",
+        "date": "2026-11-02",
+        "kickoff": "21:30",
+        "home": "Atletico Roverdicrè",
+        "away": "Loreo C5",
+        "falco": "home",
+        "venue": "SM Venezze",
+        "status": "postponed",
+        "note": "data da definire",
+        "shortLabel": "Loreo"
+      },
+      {
+        "id": "2627-02",
+        "date": "2026-11-09",
+        "kickoff": "21:30",
+        "home": "G.S. Ariano",
+        "away": "Atletico Roverdicrè",
+        "falco": "away",
+        "venue": "Ariano",
+        "status": "played",
+        "score": {
+          "home": 7,
+          "away": 5
+        }
+      },
+      {
+        "id": "2627-03",
+        "date": "2026-11-16",
+        "kickoff": "21:30",
+        "home": "Atletico Roverdicrè",
+        "away": "Arquà Polesine",
+        "falco": "home",
+        "venue": "SM Venezze",
+        "status": "played",
+        "score": {
+          "home": 6,
+          "away": 3
+        }
+      },
+      {
+        "id": "2627-04",
+        "date": "2026-11-23",
+        "kickoff": "21:50",
+        "home": "Meolo C5",
+        "away": "Atletico Roverdicrè",
+        "falco": "away",
+        "venue": "Lusia",
+        "status": "played",
+        "score": {
+          "home": 3,
+          "away": 4
+        }
+      },
+      {
+        "id": "2627-05",
+        "date": "2026-11-30",
+        "kickoff": "21:30",
+        "home": "Atletico Roverdicrè",
+        "away": "Rovigo C5",
+        "falco": "home",
+        "venue": "SM Venezze",
+        "status": "played",
+        "score": {
+          "home": 4,
+          "away": 7
+        }
+      },
+      {
+        "id": "2627-06",
+        "date": "2026-12-04",
+        "kickoff": null,
+        "home": "Havana Rosolina",
+        "away": "Atletico Roverdicrè",
+        "falco": "away",
+        "venue": "Rosolina",
+        "status": "played",
+        "score": {
+          "home": 7,
+          "away": 8
+        },
+        "note": "recupero 1ª giornata"
+      },
+      {
+        "id": "2627-07",
+        "date": "2026-12-07",
+        "kickoff": "21:30",
+        "home": "Atletico Roverdicrè",
+        "away": "Bedendo Prefabbricati",
+        "falco": "home",
+        "venue": "SM Venezze",
+        "status": "played",
+        "score": {
+          "home": 11,
+          "away": 2
+        }
+      },
+      {
+        "id": "2627-08",
+        "date": "2026-12-14",
+        "kickoff": "21:30",
+        "home": "Atletico Roverdicrè",
+        "away": "Atletico Contarina",
+        "falco": "home",
+        "venue": "SM Venezze",
+        "status": "played",
+        "score": {
+          "home": 11,
+          "away": 5
+        }
+      },
+      {
+        "id": "2627-09",
+        "date": "2027-01-13",
+        "kickoff": "21:00",
+        "home": "Casa per Casa Gruppo",
+        "away": "Atletico Roverdicrè",
+        "falco": "away",
+        "venue": "Lusia",
+        "status": "scheduled"
+      },
+      {
+        "id": "2627-10",
+        "date": "2027-01-18",
+        "kickoff": "21:30",
+        "home": "Atletico Roverdicrè",
+        "away": "Union CGS Corbola",
+        "falco": "home",
+        "venue": "SM Venezze",
+        "status": "scheduled"
+      },
+      {
+        "id": "2627-11",
+        "date": "2027-01-25",
+        "kickoff": "21:30",
+        "home": "Atletico Roverdicrè",
+        "away": "PSM C5",
+        "falco": "home",
+        "venue": "SM Venezze",
+        "status": "scheduled"
+      },
+      {
+        "id": "2627-12",
+        "date": "2027-02-08",
+        "kickoff": "21:00",
+        "home": "BC Serramenti",
+        "away": "Atletico Roverdicrè",
+        "falco": "away",
+        "venue": "Lusia",
+        "status": "scheduled"
+      }
+    ]
+  },
+  "standings": {
+    "updated": "2026-12-27",
+    "phase": "Girone di qualificazione",
+    "sourceUrl": "https://www.tuttocampo.it/Veneto/AmatoriUISP/GironeUnicoCalcioa5Rovigo",
+    "rows": [
+      {
+        "pos": 1,
+        "team": "Meolo C5",
+        "pts": 15,
+        "g": 7,
+        "v": 5,
+        "n": 0,
+        "p": 2,
+        "gf": 56,
+        "gs": 23,
+        "isFalco": false,
+        "promotion": true
+      },
+      {
+        "pos": 2,
+        "team": "G.s. Ariano",
+        "pts": 15,
+        "g": 7,
+        "v": 5,
+        "n": 0,
+        "p": 2,
+        "gf": 50,
+        "gs": 31,
+        "isFalco": false
+      },
+      {
+        "pos": 3,
+        "team": "Atletico Roverdicré",
+        "pts": 15,
+        "g": 7,
+        "v": 5,
+        "n": 0,
+        "p": 2,
+        "gf": 49,
+        "gs": 34,
+        "isFalco": true
+      },
+      {
+        "pos": 4,
+        "team": "Rovigo C5",
+        "pts": 15,
+        "g": 7,
+        "v": 5,
+        "n": 0,
+        "p": 2,
+        "gf": 41,
+        "gs": 27,
+        "isFalco": false
+      },
+      {
+        "pos": 5,
+        "team": "Atletico Contarina",
+        "pts": 13,
+        "g": 8,
+        "v": 4,
+        "n": 1,
+        "p": 3,
+        "gf": 37,
+        "gs": 43,
+        "isFalco": false
+      },
+      {
+        "pos": 6,
+        "team": "Psm C5",
+        "pts": 13,
+        "g": 7,
+        "v": 4,
+        "n": 1,
+        "p": 2,
+        "gf": 34,
+        "gs": 26,
+        "isFalco": false
+      },
+      {
+        "pos": 7,
+        "team": "Union Cgs Corbola",
+        "pts": 12,
+        "g": 7,
+        "v": 4,
+        "n": 0,
+        "p": 3,
+        "gf": 38,
+        "gs": 22,
+        "isFalco": false
+      },
+      {
+        "pos": 8,
+        "team": "Casa Per Casa Gruppo",
+        "pts": 12,
+        "g": 7,
+        "v": 4,
+        "n": 0,
+        "p": 3,
+        "gf": 25,
+        "gs": 30,
+        "isFalco": false
+      },
+      {
+        "pos": 9,
+        "team": "Havana Rosolina",
+        "pts": 11,
+        "g": 7,
+        "v": 3,
+        "n": 2,
+        "p": 2,
+        "gf": 41,
+        "gs": 35,
+        "isFalco": false
+      },
+      {
+        "pos": 10,
+        "team": "Loreo C5",
+        "pts": 6,
+        "g": 6,
+        "v": 2,
+        "n": 0,
+        "p": 4,
+        "gf": 13,
+        "gs": 27,
+        "isFalco": false
+      },
+      {
+        "pos": 11,
+        "team": "Bc Serramenti",
+        "pts": 6,
+        "g": 7,
+        "v": 2,
+        "n": 0,
+        "p": 5,
+        "gf": 21,
+        "gs": 36,
+        "isFalco": false
+      },
+      {
+        "pos": 12,
+        "team": "Arquà Polesine",
+        "pts": 3,
+        "g": 8,
+        "v": 1,
+        "n": 0,
+        "p": 7,
+        "gf": 27,
+        "gs": 60,
+        "isFalco": false
+      },
+      {
+        "pos": 13,
+        "team": "Bedendo Prefabbricati",
+        "pts": 0,
+        "g": 7,
+        "v": 0,
+        "n": 0,
+        "p": 7,
+        "gf": 25,
+        "gs": 63,
+        "isFalco": false
+      }
+    ]
+  }
+}
